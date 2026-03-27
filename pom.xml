@@ -9,7 +9,7 @@
 		<relativePath/>
 	</parent>
 	<groupId>br.com.indra</groupId>
-	<artifactId>jp-capacitacao-2026</artifactId>
+	<artifactId>ciro</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>jp-capacitacao-2026</name>
 	<description>Demo project for Spring Boot</description>

@@ -1,334 +1,110 @@
-# ✅ **Sugestões de Evolução — Regras de Negócio e Melhorias (para os alunos)**
+# CAPACITAÇÃO JOVENS PROFISSIONAIS E 40+ ORACLE JAVA
+
+# <img title="" src="https://dca.cat/wp-content/uploads/2025/06/AF_MINSAIT_LOG_RGB_POS-scaled.png" alt="Minsait Cyber - DCA" width="336" data-align="inline"><img title="" src="https://ozvid.com/image/files/java_Ozvid.png" alt="Professional Java App Development | OZVID Technologies" width="278" data-align="inline">
+
+Esse é um projeto de conclusão de curso de capacitação da Minsait em Java, do programa Jovens Profissionais e 40+.
+
+[Repositório do projeto base · GitHub](https://github.com/Felipe-Abreu/jp-capacitacao-2026)
+
+- Tópicos abordados na capacitação
+  
+  - Fundamentos Java
+  
+  - Banco de Dados Oracle
+  
+  - Configuração de ambiente para uso de IDEs e programação em Java
+  
+  - Gestão de Projetos Ágeis
+  
+  - Java Web
+
+<details>
+<summary>⛾ O que foi implementado?</summary>
+ 
+1. **Categorias e Organização do Catálogo**
+   
+   **Regras**:
+   
+   - Todo produto deve pertencer a uma categoria.
+   - Categorias podem ter hierarquia (pai → filho).
+   - Nome de categoria deve ser único no mesmo nível.
+   
+   Validação nome obrigatório (**nullable = false**) e duplicidade proibida (**unique = true**)
+
+2. **Controle de Estoque (Inventário)**
+   
+   **Regras**:
+   
+   - Cada ajuste de estoque gera um registro de `InventoryTransaction`.
+   - A venda/pedido deve diminuir o estoque.
+   - Impedir vendas com estoque insuficiente.
+   - Notificar quando um produto atingir estoque mínimo (pode ser apenas flag).
+   
+   **Tipos de transação:**
+   
+   - Entrada (compra/fornecedor)
+   - Saída (venda)
+   - Ajuste
+   - Devolução
+   
+   **Tarefas**
+   
+   - Criar entidade Categoria.
+   - Associar Produto → Categoria.
+   - Implementar busca de produtos por nome/categoria.
+   - Validar dados básicos (preço > 0, nome obrigatório).
+   - Controlar estoque com `InventoryTransaction` (**TransacaoEstoque**)
+   
+   Logging feito com **SLF4J**
+   Testes dos endpoints realizados no Swagger, API funcionando
+   Criado, no banco de dados local, usuário "jp_capacitacao" para acesso ao banco de dados.
+
+</details>
+
+<details>
+<summary>⛾ Glossário</summary>
+
+Esse programa utiliza diversos recursos padrões da indústria, sendo esses alguns dos principais do repositório, os quais foram demonstrados na capacitação.
+
+- API REST
+  
+  - API REST define uma **interface** consistente para interações entre clientes e servidores. É uma API (**A**pplication **P**rogramming **I**nterface) em conformidade com os princípios do estilo arquitetônico REST (**Re**presentational **S**tate **T**ransfer). As principais vantagens de uma API RESTful são a arquitetura otimizada para lidar com grande volume de requisições, a sua alta flexibilidade, e a padronização presente. Além disso, dependendo do jeito que é implementado, pode possuir muita segurança.
+
+- Spring Boot
+  
+  - É uma extensão do Spring Framework, que busca simplificar o processo de desenvolvimento e configuração de projetos em Java. O Spring Boot ajuda drasticamente no desenvolvimento de aplicações web e microsserviços, principalmente com a injeção de dependências, e a inversão de controle - a arquitetura do programa é decidida pelo Spring Framework, facilitando o desenvolvimento do programa.
+
+- Lombok
+  
+  - O Lombok é apenas uma biblioteca Java, que torna a experiência de programação em Java menos maçantes através de anotações (@). Os métodos mais usados em Java que costumam tomar múltiplas linhas de código tomam apenas uma linha - para definir métodos Get e Set, basta adicionar "@Getter" e "@Setter" no código, por exemplo.
+
+- MVCS
+  
+  - É um padrão arquitetural de software, que divide o código em partes menores, tornando: Model, View, Controller e Service.
+    
+    **Model**: Representa as entidades, tabelas e a estrutura de dados que interagem diretamente com o banco de dados
+    
+    **View**: Define como os dados são formatados e apresentados para o cliente ao final do request
+    
+    **Controller**: Funciona como a porta de entrada da API, é um intermediário, responsável por receber os métodos HTTP do cliente (HTTP Request)
+    
+    **Service**: Onde ocorre o processamento da aplicação - a lógica de negócio, os cálculos e as regras do sistema estão isoladas nessa parte.
+
+- CRUD
+  
+  - Significa *Create, Read, Update, Delete* (Criar, Ler, Atualizar e Deletar). Representa as **quatro operações fundamentais** que um sistema realiza em um banco de dados, interagem diretamente com os métodos HTTP da API REST.
+
+- Swagger (OpenAPI)
+  
+  - Uma ferramenta que lê automaticamente as anotações do código e gera uma página web de documentação, pode até ser considerada uma front-end. Permite que os usuários testem os endpoints, vejam os parâmetros necessários e simulem as requisições direto pelo navegador.
+
+- JPA / Hibernate
+  
+  - JPA (Java Persistence API) é uma **especificação** usada para criar versões orientadas a objetos de entidades relacionais - JPA é a interface, e Hibernate é uma implementação dessa especificação, responsável pela execução, seguindo essas regras. Usando as anotações (@) do JPA, o Hibernate "gera" os argumentos em SQL (INSERT, SELECT etc...)
 
-Este projeto foi criado como introdução ao Java e pode ser ampliado com novas regras de negócio, entidades, validações e funcionalidades.
-As sugestões abaixo servem como **exercícios guiados** para aprimorar o domínio de API REST, Java, Spring Boot, autenticação, modelagem de dados e boas práticas.
+</details>
 
-As funcionalidades estão organizadas por prioridade e dificuldade.
 
----
+**Agradeço aos orientadores que nos auxiliaram durante essas 6 semanas - Felipe Abreu, Leonardo Mattos, Carlos Aguiar e Matheus Ycaro**
 
-## ✅ 1. Categorias e Organização do Catálogo
 
-**Prioridade:** Alta
-**Dificuldade:** Baixa
-
-### Regras:
-
-* Todo produto deve pertencer a uma categoria.
-* Categorias podem ter hierarquia (pai → filho).
-* Nome de categoria deve ser único no mesmo nível.
-
-### Endpoints sugeridos:
-
-```
-GET    /categories
-POST   /categories
-PUT    /categories/{id}
-DELETE /categories/{id}
-```
-
-### Validações:
-
-* Nome obrigatório.
-* Proibir duplicidade.
-
----
-
-## ✅ 2. Controle de Estoque (Inventário)
-
-**Prioridade:** Alta
-**Dificuldade:** Média
-
-### Regras:
-
-* Cada ajuste de estoque gera um registro de `InventoryTransaction`.
-* A venda/pedido deve diminuir o estoque.
-* Impedir vendas com estoque insuficiente.
-* Notificar quando um produto atingir estoque mínimo (pode ser apenas flag).
-
-### Tipos de transação:
-
-* Entrada (compra/fornecedor)
-* Saída (venda)
-* Ajuste
-* Devolução
-
-### Endpoints sugeridos:
-
-```
-POST /inventory/{productId}/add
-POST /inventory/{productId}/remove
-GET  /inventory/{productId}
-```
-
----
-
-## ✅ 3. Carrinho de Compras
-
-**Prioridade:** Alta
-**Dificuldade:** Média
-
-### Regras:
-
-* Usuário autenticado pode ter apenas 1 carrinho ativo.
-* Itens têm `priceSnapshot` (preço do momento).
-* Atualizações recalculam totais.
-
-### Endpoints sugeridos:
-
-```
-GET  /cart
-POST /cart/items
-PUT  /cart/items/{itemId}
-DELETE /cart/items/{itemId}
-```
-
----
-
-## ✅ 4. Pedidos (Orders)
-
-**Prioridade:** Alta
-**Dificuldade:** Média
-
-### Regras:
-
-* Carrinho → Pedido (checkout).
-* Status do pedido:
-
-    * `CREATED`
-    * `PAID`
-    * `SHIPPED`
-    * `DELIVERED`
-    * `CANCELLED`
-* Cancelamento permitido somente em `CREATED` ou `PAID`.
-
-### Endpoints sugeridos:
-
-```
-POST /orders
-GET  /orders/{id}
-POST /orders/{id}/cancel
-```
-
----
-
-## ✅ 5. Promoções e Cupons
-
-**Prioridade:** Média
-**Dificuldade:** Média
-
-### Tipos:
-
-* Desconto percentual (%)
-* Desconto fixo (R$)
-* Promoção por categoria ou produto
-* Cupom válido por período
-* Cupom com limite de uso
-
-### Validações:
-
-* Cupom expirado → rejeitar
-* Cupom já utilizado pelo usuário → rejeitar
-* Cupom sem relação com produtos do carrinho → rejeitar
-
-### Endpoints:
-
-```
-POST /promotions
-POST /coupons/apply
-```
-
----
-
-## ✅ 6. Reviews e Avaliações
-
-**Prioridade:** Baixa
-**Dificuldade:** Baixa
-
-### Regras:
-
-* Apenas quem comprou pode avaliar.
-* Limite de 1 avaliação por produto por pedido.
-* Recalcular média a cada novo review.
-
-### Endpoints:
-
-```
-POST /reviews
-GET  /reviews/product/{productId}
-```
-
----
-
-## ✅ 7. Auditoria (Audit Log)
-
-**Prioridade:** Média
-**Dificuldade:** Baixa
-
-### Regras:
-
-* Registrar:
-
-    * quem criou/alterou/deletou
-    * data e hora
-    * antes e depois da alteração (JSON)
-* Auditoria deve ser imutável.
-
-### Endpoints:
-
-```
-GET /audit?entity=Product
-```
-
----
-
-## ✅ 8. Relatórios e Métricas
-
-**Prioridade:** Baixa
-**Dificuldade:** Média
-
-### Exemplos:
-
-* Produtos mais vendidos.
-* Faturamento por período.
-* Produtos com estoque baixo.
-* Promoções mais utilizadas.
-
-### Endpoints:
-
-```
-GET /reports/sales
-GET /reports/top-products
-GET /reports/low-stock
-```
-
----
-
-# ✅ 9. Novas Entidades Sugeridas
-
-```text
-Product
-- id
-- name
-- description
-- sku
-- price
-- costPrice
-- categoryId
-- stockQuantity
-- active
-- createdAt
-- updatedAt
-
-Category
-- id
-- name
-- parentId
-- createdAt
-- updatedAt
-
-InventoryTransaction
-- id
-- productId
-- delta
-- reason
-- referenceId
-- createdBy
-- createdAt
-
-Cart
-- id
-- userId
-- status
-
-CartItem
-- id
-- cartId
-- productId
-- quantity
-- priceSnapshot
-
-Order
-- id
-- userId
-- total
-- discount
-- freight
-- status
-- createdAt
-- address
-
-OrderItem
-- id
-- orderId
-- productId
-- quantity
-- priceSnapshot
-
-Promotion
-- id
-- code
-- type
-- value
-- validFrom
-- validTo
-- usageLimit
-- usedCount
-- applicableTo
-
-Review
-- id
-- productId
-- userId
-- rating
-- comment
-- createdAt
-
-AuditLog
-- id
-- entityType
-- entityId
-- action
-- beforeJson
-- afterJson
-- who
-- when
-```
-
----
-
-# ✅ 10. Tarefas / Exercícios Práticos para os Alunos
-
-## 🟦 **Básico (1–2 horas)**
-
-* Criar entidade Categoria.
-* Associar Produto → Categoria.
-* Implementar busca de produtos por nome/categoria.
-* Validar dados básicos (preço > 0, nome obrigatório).
-
-## 🟩 **Intermediário (4–8 horas)**
-
-* Criar carrinho de compras.
-* Controlar estoque com `InventoryTransaction`.
-
-## 🟧 **Avançado (8–20 horas)**
-
-* Finalizar fluxo completo de pedidos.
-* Criar sistema de cupons e promoções.
-* Implementar reviews vinculados ao pedido.
-* Criar testes unitários e de integração.
-
-## 🟥 **Desafios bônus**
-
-* Multi-seller (cada vendedor gerencia seus produtos).
-* Notificações (e-mail ou webhook) ao mudar status do pedido.
-* Agendamento (Scheduler) para alertas de estoque baixo.
-
----
-
-
-# Contatos
-
-* fabreum.dev@gmail.com
-* fabreum@minsait.com
-* linkedin.com/in/fabreum

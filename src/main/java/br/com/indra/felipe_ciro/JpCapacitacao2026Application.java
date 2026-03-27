@@ -1,4 +1,4 @@
-package br.com.indra.jp_capacitacao_2026;
+package br.com.indra.felipe_ciro;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

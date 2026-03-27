@@ -12,8 +12,8 @@ spring:
 
   datasource:
     url: ${URL_DB:jdbc:oracle:thin:@//localhost:1521/XEPDB1}
-    username: ${USERNAME_DB:admin}
-    password: ${PASSWORD_DB:admin}
+    username: jp_capacitacao #USUARIO E SENHA EXPOSTOS APENAS PARA TESTES
+    password: 123A56789o
     driverClassName: oracle.jdbc.driver.OracleDriver
 
 server:
